@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        
+        x:Class="UnikApp.DepartmentDialog"
+         Title="Кафедра"
+        Width="500"
+        Height="350"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+	<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+          ColumnDefinitions="*,*"
+          Margin="20">
+
+		<TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Text="Шифр:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+		<TextBox x:Name="CodeBox"
+                 Grid.Row="0"
+                 Grid.Column="1"
+                 Margin="0,0,0,10"/>
+
+		<TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Text="Название:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+		<TextBox x:Name="NameBox"
+                 Grid.Row="1"
+                 Grid.Column="1"
+                 Margin="0,0,0,10"/>
+
+		<TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Text="Факультет:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+		
+		<ComboBox x:Name="FacultyCombo"
+                  Grid.Row="2"
+                  Grid.Column="1"
+                  DisplayMemberBinding="{Binding Name}"
+                  Margin="0,0,0,10"/>
+
+		<StackPanel Grid.Row="4"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Margin="0,20,0,0">
+			<Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    Width="120"
+                    Background="#27AE60"
+                    CornerRadius="4"/>
+			<Button x:Name="CancelButton"
+                    Content="Отмена"
+                    Width="120"
+                    Background="#95A5A6"
+                    CornerRadius="4"/>
+		</StackPanel>
+	</Grid>
+	
+</Window>

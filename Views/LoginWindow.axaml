@@ -1,0 +1,241 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="UnikApp.LoginWindow"
+        Title="Вход"
+        Width="700"
+        Height="430"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#070B16">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#ECF3FF"/>
+    </Style>
+
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#A9B8D6"/>
+    </Style>
+
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#8FA3CB"/>
+    </Style>
+
+    <Style Selector="TextBox#PasswordBox">
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="MinHeight" Value="44"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="#ECF3FF"/>
+      <Setter Property="CaretBrush" Value="#ECF3FF"/>
+      <Setter Property="SelectionBrush" Value="#6EA8FF"/>
+    </Style>
+
+    <Style Selector="Button#LoginButton">
+      <Setter Property="Height" Value="46"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Foreground" Value="#071018"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background">
+        <Setter.Value>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#57E1FF" Offset="0"/>
+            <GradientStop Color="#7C5CFF" Offset="1"/>
+          </LinearGradientBrush>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style Selector="Button#LoginButton:pointerover">
+      <Setter Property="Opacity" Value="0.96"/>
+    </Style>
+
+    <Style Selector="Button#LoginButton:pressed">
+      <Setter Property="Opacity" Value="0.88"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+    <Canvas IsHitTestVisible="False">
+      <Ellipse Width="560" Height="560" Canvas.Left="-240" Canvas.Top="-260" Opacity="0.30">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#39D0FF" Offset="0"/>
+            <GradientStop Color="#39D0FF00" Offset="1"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+
+      <Ellipse Width="620" Height="620" Canvas.Right="-300" Canvas.Bottom="-320" Opacity="0.25">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#A06BFF" Offset="0"/>
+            <GradientStop Color="#A06BFF00" Offset="1"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+    </Canvas>
+
+    <Border Width="640"
+            Height="350"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            CornerRadius="26"
+            BorderThickness="1"
+            BorderBrush="#223258">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+          <GradientStop Color="#0B1330" Offset="0"/>
+          <GradientStop Color="#080E22" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+
+      <Grid ColumnDefinitions="270,*">
+
+        <!-- Left panel -->
+        <Border Grid.Column="0"
+                CornerRadius="26,0,0,26"
+                BorderThickness="0,0,1,0"
+                BorderBrush="#223258">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+              <GradientStop Color="#0F1E46" Offset="0"/>
+              <GradientStop Color="#0A1023" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+
+          <Grid Margin="22" RowDefinitions="Auto,Auto,*,Auto">
+            <Border Width="56" Height="56" CornerRadius="18">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                  <GradientStop Color="#57E1FF" Offset="0"/>
+                  <GradientStop Color="#7C5CFF" Offset="1"/>
+                </LinearGradientBrush>
+              </Border.Background>
+              <TextBlock Text="U"
+                         FontSize="28"
+                         FontWeight="Bold"
+                         Foreground="#071018"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"/>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="0,16,0,0" Spacing="6">
+              <TextBlock Text="UNIK • Доступ" Classes="h1"/>
+              <TextBlock Text="Защищённый вход в приложение" Classes="h2"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,18,0,0" Spacing="10">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Width="28" Height="28" CornerRadius="10"
+                        Background="#0B1327" BorderBrush="#223258" BorderThickness="1">
+                  <Path Data="M12 8V6a4 4 0 0 0-8 0v2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-1Zm-6 0V6a2 2 0 1 1 4 0v2H6Z"
+                        Fill="#A9B8D6"
+                        Stretch="Uniform"
+                        Width="15" Height="15"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Grid.Column="1" Margin="10,0,0,0"
+                           Text="Пароль не отображается" Classes="small"
+                           VerticalAlignment="Center"/>
+              </Grid>
+
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Width="28" Height="28" CornerRadius="10"
+                        Background="#0B1327" BorderBrush="#223258" BorderThickness="1">
+                  <Path Data="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2Zm.75 4.25a.75.75 0 0 0-1.5 0v4.1c0 .2.08.39.22.53l2.6 2.6a.75.75 0 1 0 1.06-1.06l-2.38-2.38V6.25Z"
+                        Fill="#A9B8D6"
+                        Stretch="Uniform"
+                        Width="15" Height="15"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Grid.Column="1" Margin="10,0,0,0"
+                           Text="Enter — быстрый вход" Classes="small"
+                           VerticalAlignment="Center"/>
+              </Grid>
+            </StackPanel>
+
+            <TextBlock Grid.Row="3" Text="© UNIK App" Classes="small" Opacity="0.85"/>
+          </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="26" RowDefinitions="Auto,Auto,Auto,Auto,*">
+          <TextBlock Grid.Row="0" Text="Вход в систему" Classes="h1"/>
+          <TextBlock Grid.Row="1"
+                     Text="Введите пароль администратора"
+                     Classes="h2"
+                     Margin="0,6,0,18"/>
+
+          <!-- Password field -->
+          <Border Grid.Row="2"
+                  Height="54"
+                  CornerRadius="16"
+                  Background="#0B1327"
+                  BorderBrush="#223258"
+                  BorderThickness="1"
+                  Padding="14,0"
+                  Margin="0,0,0,14">
+            <Grid ColumnDefinitions="Auto,*"
+                  VerticalAlignment="Center">
+              <Border Width="34" Height="34"
+                      CornerRadius="12"
+                      Background="#0E1831"
+                      BorderBrush="#223258"
+                      BorderThickness="1"
+                      VerticalAlignment="Center"
+                      Margin="0,0,10,0">
+                <Path Data="M12 8V6a4 4 0 0 0-8 0v2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-1Zm-6 0V6a2 2 0 1 1 4 0v2H6Z"
+                      Fill="#A9B8D6"
+                      Stretch="Uniform"
+                      Width="16" Height="16"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+              </Border>
+
+              <TextBox Grid.Column="1"
+                       x:Name="PasswordBox"
+                       PasswordChar="●"
+                       Watermark="Пароль"
+                       VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+
+          <Button Grid.Row="3"
+                  x:Name="LoginButton"
+                  Content="Войти"
+                  Margin="0,0,0,12"/>
+
+          <Border Grid.Row="4"
+                  CornerRadius="14"
+                  Background="#2A0F18"
+                  BorderBrush="#6B1A2E"
+                  BorderThickness="1"
+                  Padding="12,10"
+                  IsVisible="{Binding IsVisible, ElementName=ErrorMessage}">
+            <TextBlock x:Name="ErrorMessage"
+                       Text=""
+                       Foreground="#FFB2C0"
+                       FontSize="12"
+                       IsVisible="False"/>
+          </Border>
+        </Grid>
+
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

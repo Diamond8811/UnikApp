@@ -1,0 +1,152 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="UnikApp.MainWindow"
+        Title="Университетская информационная система"
+        Width="1100"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F4F8">
+
+  <Window.Styles>
+
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="MinHeight" Value="40"/>
+
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Foreground="{TemplateBinding Foreground}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="Button.nav:pointerover">
+      <Setter Property="Background" Value="#EEF2FF"/>
+      <Setter Property="BorderBrush" Value="#D7DDF0"/>
+      <Setter Property="Foreground" Value="#1D4ED8"/>
+    </Style>
+
+    <Style Selector="Button.nav:pressed">
+      <Setter Property="Background" Value="#E0E7FF"/>
+      <Setter Property="BorderBrush" Value="#C7D2FE"/>
+      <Setter Property="Foreground" Value="#1D4ED8"/>
+    </Style>
+
+    <Style Selector="Button#BtnLogout">
+      <Setter Property="Background" Value="#FFF1F2"/>
+      <Setter Property="BorderBrush" Value="#FFD1D6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Foreground" Value="#B42318"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="MinHeight" Value="40"/>
+
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Foreground="{TemplateBinding Foreground}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="Button#BtnLogout:pointerover">
+      <Setter Property="Background" Value="#FFE4E6"/>
+      <Setter Property="BorderBrush" Value="#FFB9C2"/>
+    </Style>
+
+    <Style Selector="Button#BtnLogout:pressed">
+      <Setter Property="Background" Value="#FFD6DA"/>
+      <Setter Property="BorderBrush" Value="#FFA3AF"/>
+    </Style>
+
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="250,*">
+
+    <Border Grid.Column="0"
+            Background="White"
+            BorderBrush="#D9E0EA"
+            BorderThickness="0,0,1,0">
+      <DockPanel Margin="14" LastChildFill="True">
+
+        <Border DockPanel.Dock="Top"
+                Background="#F8FAFC"
+                BorderBrush="#E5EAF2"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12"
+                Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="UNIK" FontSize="16" FontWeight="Bold" Foreground="#1F2A37"/>
+            <TextBlock Text="Разделы системы" FontSize="12" Foreground="#6B7280"/>
+          </StackPanel>
+        </Border>
+
+        <ScrollViewer DockPanel.Dock="Top"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="6">
+            <Button x:Name="BtnFaculties" Content="Факультеты" Classes="nav"/>
+            <Button x:Name="BtnDepartments" Content="Кафедры" Classes="nav"/>
+            <Button x:Name="BtnDisciplines" Content="Дисциплины" Classes="nav"/>
+            <Button x:Name="BtnEmployees" Content="Сотрудники" Classes="nav"/>
+            <Button x:Name="BtnSpecialties" Content="Специальности" Classes="nav"/>
+            <Button x:Name="BtnStudents" Content="Студенты" Classes="nav"/>
+            <Button x:Name="BtnExams" Content="Экзамены" Classes="nav"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <Button x:Name="BtnLogout"
+                DockPanel.Dock="Bottom"
+                Content="Выйти"
+                Margin="0,12,0,0"/>
+      </DockPanel>
+    </Border>
+
+    <Border Grid.Column="1"
+            Margin="16"
+            Background="White"
+            BorderBrush="#D9E0EA"
+            BorderThickness="1"
+            CornerRadius="14">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+        <ContentControl x:Name="MainContent" Margin="16"/>
+      </ScrollViewer>
+    </Border>
+
+  </Grid>
+</Window>

@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="UnikApp.SpecialtiesPage">
+
+	<Grid RowDefinitions="Auto,Auto,*"
+          ColumnDefinitions="*">
+
+		<Border Grid.Row="0"
+                Background="#F8F9FA"
+                CornerRadius="8"
+                Margin="0,0,0,15"
+                Padding="15">
+			<Grid ColumnDefinitions="*,Auto,Auto,Auto">
+				<TextBox x:Name="SearchBox"
+                         Watermark="Поиск по направлению или номеру..."
+                         Grid.Column="0"
+                         Margin="0,0,10,0"/>
+
+				<Button x:Name="SortAscButton"
+                        Content="A→Я"
+                        Width="60"
+                        Grid.Column="1"
+                        Margin="0,0,5,0"
+                        CornerRadius="4"/>
+
+				<Button x:Name="SortDescButton"
+                        Content="Я→A"
+                        Width="60"
+                        Grid.Column="2"
+                        Margin="0,0,10,0"
+                        CornerRadius="4"/>
+
+				<Button x:Name="SearchButton"
+                        Content="🔍 Поиск"
+                        Width="100"
+                        Grid.Column="3"
+                        Background="#27AE60"
+                        CornerRadius="4"/>
+			</Grid>
+		</Border>
+
+		<Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                Margin="0,0,0,15"
+                Padding="1">
+			<ScrollViewer MaxHeight="400" HorizontalScrollBarVisibility="Auto">
+				<DataGrid x:Name="SpecialtiesGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column">
+					<DataGrid.Columns>
+						<DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="120"/>
+						<DataGridTextColumn Header="Направление" Binding="{Binding Direction}" Width="300"/>
+						<DataGridTextColumn Header="Кафедра" Binding="{Binding DepartmentCodeNavigation.Name}" Width="200"/>
+					</DataGrid.Columns>
+				</DataGrid>
+			</ScrollViewer>
+		</Border>
+
+		<StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    HorizontalAlignment="Center">
+			<Button x:Name="AddButton"
+                    Content="➕ Добавить"
+                    Width="120"
+                    Background="#27AE60"
+                    CornerRadius="4"/>
+			<Button x:Name="EditButton"
+                    Content="✏️ Редактировать"
+                    Width="140"
+                    Background="#F39C12"
+                    CornerRadius="4"/>
+			<Button x:Name="DeleteButton"
+                    Content="🗑️ Удалить"
+                    Width="120"
+                    Background="#E74C3C"
+                    CornerRadius="4"/>
+		</StackPanel>
+	</Grid>
+	
+</UserControl>

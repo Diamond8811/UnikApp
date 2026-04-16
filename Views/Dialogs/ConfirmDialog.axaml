@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:Class="UnikApp.ConfirmDialog"
+        Width="350"
+        Height="180"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+	<Grid RowDefinitions="Auto,*,Auto"
+	 Margin="20">
+
+		<TextBlock Text="Подтверждение"
+                   Grid.Row="0"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="#2C3E50"
+                   Margin="0,0,0,15"/>
+
+		<TextBlock x:Name="MessageText"
+                   Grid.Row="1"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,15"/>
+
+		<StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    HorizontalAlignment="Center">
+			<Button x:Name="YesButton"
+                    Content="Да"
+                    Width="80"
+                    Background="#E74C3C"/>
+			<Button x:Name="NoButton"
+                    Content="Нет"
+                    Width="80"
+                    Background="#95A5A6"/>
+		</StackPanel>
+	</Grid>
+	
+</Window>

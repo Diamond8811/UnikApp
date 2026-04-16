@@ -1,0 +1,87 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="UnikApp.App"
+             RequestedThemeVariant="Default">
+
+    <Application.Styles>
+        <FluentTheme />
+		<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+		<Style Selector="Window">
+			<Setter Property="Background" Value="#F5F7FA"/>
+		</Style>
+
+		<Style Selector="Button">
+			<Setter Property="Background" Value="#4A90E2"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="12,8"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="CornerRadius" Value="6"/>
+		</Style>
+
+		<Style Selector="Button:pointerover">
+			<Setter Property="Background" Value="#357ABD"/>
+		</Style>
+
+		<Style Selector="Button.danger">
+			<Setter Property="Background" Value="#E74C3C"/>
+		</Style>
+
+		<Style Selector="Button.danger:pointerover">
+			<Setter Property="Background" Value="#C0392B"/>
+		</Style>
+
+		<Style Selector="Button.success">
+			<Setter Property="Background" Value="#27AE60"/>
+		</Style>
+
+		<Style Selector="Button.success:pointerover">
+			<Setter Property="Background" Value="#229954"/>
+		</Style>
+
+		<Style Selector="Button.warning">
+			<Setter Property="Background" Value="#F39C12"/>
+		</Style>
+
+		<Style Selector="TextBox">
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="BorderBrush" Value="#DCDFE6"/>
+			<Setter Property="Padding" Value="8"/>
+			<Setter Property="FontSize" Value="13"/>
+		</Style>
+
+		<Style Selector="TextBox:focus">
+			<Setter Property="BorderBrush" Value="#4A90E2"/>
+		</Style>
+
+		<Style Selector="TextBlock">
+			<Setter Property="FontSize" Value="13"/>
+		</Style>
+
+		<Style Selector="ComboBox">
+			<Setter Property="FontSize" Value="13"/>
+		</Style>
+
+		<Style Selector="DataGrid">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="BorderBrush" Value="#E4E7ED"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="RowBackground" Value="White"/>
+		</Style>
+
+		<Style Selector="DataGridColumnHeader">
+			<Setter Property="Background" Value="#4A90E2"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="MinHeight" Value="40"/>
+		</Style>
+
+		<Style Selector="DataGridRow:odd">
+			<Setter Property="Background" Value="#F8F9FA"/>
+		</Style>
+		
+    </Application.Styles>
+</Application>
